@@ -1,0 +1,7 @@
+{
+  "itemGroup.astra_nautics": "Astra Nautics",
+  "block.astra_nautics.hull_block": "船体ブロック",
+  "block.astra_nautics.hull_reinforced": "強化船体ブロック",
+  "block.astra_nautics.engine_block": "エンジンブロック",
+  "block.astra_nautics.core_block": "船舶コアブロック"
+}
