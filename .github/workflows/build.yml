@@ -6,6 +6,10 @@ on:
       - "**"
   workflow_dispatch:
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,7 +29,8 @@ jobs:
       - name: Build jar
         run: |
           chmod +x gradlew
-          ./gradlew build --no-daemon
+          set -o pipefail
+          ./gradlew build --no-daemon --stacktrace 2>&1 | tee build.log
 
       - name: Upload jar artifact
         uses: actions/upload-artifact@v4
@@ -33,3 +38,18 @@ jobs:
           name: astra-nautics-${{ github.sha }}
           path: build/libs/*.jar
           if-no-files-found: error
+
+      - name: Post failure log to issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tail -c 50000 build.log > /tmp/fail-tail.log 2>/dev/null || echo "(no build.log captured)" > /tmp/fail-tail.log
+          {
+            echo "Build failed for run ${{ github.run_id }} (commit ${{ github.sha }}, branch ${{ github.ref_name }})."
+            echo ""
+            echo '```'
+            cat /tmp/fail-tail.log
+            echo '```'
+          } > /tmp/issue-body.md
+          gh issue create --title "CI failure ${{ github.run_id }}" --body-file /tmp/issue-body.md

@@ -7,8 +7,6 @@ import com.astranautics.registry.ModItems;
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.common.ModConfigSpec;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
@@ -40,7 +38,7 @@ public class AstraNautics {
         ModCreativeTabs.TABS.register(modEventBus);
 
         // Common config (ship physics tuning placeholders)
-        ModLoadingContext.get().registerConfig(ModConfigSpec.Type.COMMON, ModConfig.SPEC);
+        ModConfig.register();
 
         // Register the setup method for modloading
         modEventBus.addListener(this::commonSetup);

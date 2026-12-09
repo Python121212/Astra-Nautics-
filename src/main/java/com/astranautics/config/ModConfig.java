@@ -1,7 +1,7 @@
 package com.astranautics.config;
 
 import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.fml.common.ModConfigSpec;
+import net.minecraftforge.fml.ModLoadingContext;
 
 /**
  * Common config for Astra Nautics.
@@ -10,13 +10,13 @@ import net.minecraftforge.fml.common.ModConfigSpec;
  * they already exist so the config file is generated and tunable from day one.
  */
 public class ModConfig {
-    public static final ModConfigSpec SPEC;
+    public static final ForgeConfigSpec SPEC;
 
-    public static final ModConfigSpec.ConfigValue<Integer> SHIP_PHYSICS_TICK_RATE;
-    public static final ModConfigSpec.ConfigValue<Integer> MAX_SHIP_BLOCKS;
+    public static final ForgeConfigSpec.IntValue SHIP_PHYSICS_TICK_RATE;
+    public static final ForgeConfigSpec.IntValue MAX_SHIP_BLOCKS;
 
     static {
-        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 
         builder.push("ship");
         SHIP_PHYSICS_TICK_RATE = builder
@@ -28,5 +28,11 @@ public class ModConfig {
         builder.pop();
 
         SPEC = builder.build();
+    }
+
+    /** Registers the common config. Called from the mod constructor. */
+    public static void register() {
+        ModLoadingContext.get().registerConfig(
+                net.minecraftforge.fml.config.ModConfig.Type.COMMON, SPEC);
     }
 }
